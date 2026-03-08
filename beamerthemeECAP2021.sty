@@ -1,0 +1,53 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% ECAPified beamer theme based on the 2021 FAU template
+% 
+% Author: Susanne Raab
+%         Susanne.Raab@fau.de
+% Date:   December 2021
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mode<presentation>
+
+\usetheme[faculty=FAU]{FAU2021}
+
+\addtobeamertemplate{logo right}{%
+  \includegraphics[height=0.7cm,valign=m]{logos/ecap_logo}%
+  \quad%
+}{}
+
+\setbeamertemplate{logo title left}{
+  \includegraphics[height=0.93cm]{logos/FAU_NatFak_text_white}%
+}
+
+\setbeamertemplate{logo title right}{%
+  \includegraphics[height=0.93cm]{logos/ecap_logo_white}%
+  \qquad%
+  \includegraphics[height=0.93cm]{logos/FAU_Kernmarke_white}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Project specific settings
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\DeclareOptionBeamer{project}{\def\beamer@fau@project{#1}}
+\ExecuteOptionsBeamer{project=ecap}
+\ProcessOptionsBeamer
+
+\def\beamer@fau@project@ecap{ecap}%
+
+\ifx\beamer@fau@project\beamer@fau@project@ecap
+\else
+  \addtobeamertemplate{logo right}{%
+    \includegraphics[height=0.7cm,valign=m]{\beamer@fau@project _logo}%
+    \quad%
+  }{}
+  \addtobeamertemplate{logo title right}{%
+    \includegraphics[height=0.93cm]{\beamer@fau@project _logo_white}%
+    \qquad%
+  }{}
+\fi
+
+\mode<all>

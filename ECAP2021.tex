@@ -1,0 +1,99 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Example for the FAU LaTeX Beamer theme 
+% emulates the 2021 ppt templates
+% https://www.intern.fau.de/kommunikation-marketing-und-corporate-identity/vorlagen/praesentationsvorlagen-powerpoint/
+%
+% Author: Susanne Raab
+%         Susanne.Raab@fau.de
+% Date:   November 2021
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+aspectratio=169
+]{beamer}
+
+\usetheme[
+%project=ecap,
+%project=hess,
+%project=cta,
+%project=km3net,
+%project=antares,
+]{ECAP2021}
+
+\title{Title}
+\author{Author}
+\date{\today}
+\institute{Institute}
+
+\usepackage{lipsum} % just for the dummy text
+
+%% Adding additional project logos
+%\addtobeamertemplate{logo right}{%
+%  \includegraphics[height=1cm,valign=m]{example-image}%
+%  \qquad%
+%}{}
+%\addtobeamertemplate{logo title right}{%
+%  \includegraphics[height=0.93cm]{example-image}%
+%  \quad%
+%}{}
+
+\begin{document}
+
+\maketitle
+
+\section{Section slide}
+
+\begin{frame}
+  \frametitle{Text slide}
+  \lipsum[2]
+\end{frame}	
+
+\begin{frame}
+  \frametitle{Text slide}
+  \framesubtitle{with subtitle}
+  \lipsum[2]
+\end{frame}	
+
+\begin{frame}
+  \frametitle{Itemisation}
+  \begin{itemize}
+  \item First level
+    \begin{itemize}
+    \item Second level
+      \begin{itemize}
+      \item Third level
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{frame}	
+
+\begin{frame}[c]
+  \frametitle{Multiple images}
+  \begin{columns}
+    \begin{column}{.3\textwidth}
+      \includegraphics[width=\textwidth]{example-image-a}
+    \end{column}    
+    \begin{column}{.3\textwidth}
+      \includegraphics[width=\textwidth]{example-image-b}
+    \end{column}    
+    \begin{column}{.3\textwidth}
+      \includegraphics[width=\textwidth]{example-image-c}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+{
+\setbeamertemplate{background canvas}{\includegraphics[height=\paperheight,width=\paperwidth]{example-grid-100x100bp}}
+\begin{frame}[plain,c]
+  \textcolor{white}{\bfseries\Large Full frame image}
+\end{frame}
+}
+
+\begin{frame}[standout,c]
+  \usebeamerfont{section title}\usebeamercolor[fg]{section title}Thanks for your attention!
+\end{frame}
+
+	
+\end{document}

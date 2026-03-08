@@ -1,0 +1,328 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% FAU LaTeX Beamer theme 
+% emulates the 2021 ppt templates
+% https://www.intern.fau.de/kommunikation-marketing-und-corporate-identity/vorlagen/praesentationsvorlagen-powerpoint/
+%
+% Author: Susanne Raab
+%         Susanne.Raab@fau.de
+% Date:   December 2021
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mode<presentation>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% theme options
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareOptionBeamer{faculty}{\def\beamer@fau@faculty{#1}}
+\ExecuteOptionsBeamer{faculty=FAU}
+\ProcessOptionsBeamer
+\def\beamer@fau@faculty@fau{FAU}%
+\def\beamer@fau@faculty@phil{Phil}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% dependencies
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% using a font which provides freely scaleable sizes
+\RequirePackage{lmodern}
+
+% Loading fontspec only for lua/xelatex
+\RequirePackage{iftex}
+\ifpdftex\else
+  \RequirePackage{fontspec}
+\fi
+
+% for alignment of logos
+\RequirePackage[export]{adjustbox}
+
+% for automatically adjusting the background image
+\RequirePackage{tikz}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% colours
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\definecolor{FAUlight}{RGB}{48,69,157}
+\definecolor{FAUdark}{RGB}{31,46,105}
+\definecolor{FAUtitle}{RGB}{20,28,88}
+
+\definecolor{Phillight}{RGB}{234,187,66}
+\definecolor{Phildark}{RGB}{202,113,70}
+\definecolor{Philtitle}{RGB}{152,132,0}
+
+\definecolor{RWlight}{RGB}{169,28,63}
+\definecolor{RWdark}{RGB}{130,33,49}
+\definecolor{RWtitle}{RGB}{78,0,17}
+
+\definecolor{Medlight}{RGB}{110,177,239}
+\definecolor{Meddark}{RGB}{48,79,134}
+\definecolor{Medtitle}{RGB}{76,141,220}
+
+\definecolor{Natlight}{RGB}{140,184,49}
+\definecolor{Natdark}{RGB}{61,97,66}
+\definecolor{Nattitle}{RGB}{103,140,0}
+
+\definecolor{Techlight}{RGB}{148,158,176}
+\definecolor{Techdark}{RGB}{65,87,109}
+\definecolor{Techtitle}{RGB}{111,107,116}
+
+\colorlet{fau@dark}{\beamer@fau@faculty dark}
+\colorlet{fau@light}{\beamer@fau@faculty light}
+\colorlet{fau@title}{\beamer@fau@faculty title}
+
+\ifx\beamer@fau@faculty\beamer@fau@faculty@fau
+  \colorlet{beamer@blendedblue}{fau@dark}
+  \setbeamercolor{palette secondary}{fg=fau@light}
+\else
+  \colorlet{beamer@blendedblue}{fau@light}
+  \setbeamercolor{palette secondary}{fg=fau@dark}
+\fi
+
+\setbeamercolor{frametitle}{fg=fau@dark}
+
+% special case for PhilFak
+\ifx\beamer@fau@faculty\beamer@fau@faculty@phil
+  \setbeamercolor{title}{fg=black}
+  \setbeamercolor{author}{fg=black}
+  \setbeamercolor{date}{fg=black}
+  \setbeamercolor{institute}{fg=black}
+  \setbeamercolor{section title}{fg=black}
+\else
+  \setbeamercolor{title}{fg=white}
+  \setbeamercolor{author}{fg=white}
+  \setbeamercolor{date}{fg=white}
+  \setbeamercolor{institute}{fg=white}
+  \setbeamercolor{section title}{fg=white}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% fonts
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ifpdftex\else
+  \IfFontExistsTF{FAUSansa Office Book}{
+    \setsansfont{FAUSans Office Book}[
+      BoldFont       = FAUSans Office Bold,
+      ItalicFont     = FAUSans Office Book Italic,
+      BoldItalicFont = FAUSans Office Bold Italic 
+    ]
+  }{}
+\fi
+
+\setbeamerfont{title}{size=\fontsize{32pt}{36pt},series=\bfseries}
+\setbeamerfont{author}{size=\fontsize{12pt}{14pt}}
+\setbeamerfont{date}{size=\fontsize{12pt}{14pt}}
+\setbeamerfont{institute}{size=\fontsize{12pt}{14pt}}
+\setbeamerfont{section title}{size=\fontsize{24pt}{28pt},series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{framesubtitle}{series=\normalfont}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% logos
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Logos title page
+\ifx\beamer@fau@faculty\beamer@fau@faculty@fau
+  \setbeamertemplate{logo title right}{%
+    \includegraphics[height=0.93cm]{logos/FAU_Kernmarke_white}%
+  } 
+  \setbeamertemplate{logo title left}{%
+    \includegraphics[height=0.93cm]{FAU_\beamer@fau@faculty Fak_text_white}%
+  }
+\else
+  \ifx\beamer@fau@faculty\beamer@fau@faculty@phil
+    \setbeamertemplate{logo title right}{} 
+    \setbeamertemplate{logo title left}{%
+      \includegraphics[height=0.93cm]{logos/FAU_Kernmarke_CMYK_blue}% 
+      \quad%
+      \includegraphics[height=0.93cm]{logos/FAU_PhilFak_text_CMYK_blau}%
+    }
+  \else
+    \setbeamertemplate{logo title right}{} 
+    \setbeamertemplate{logo title left}{%
+      \includegraphics[height=0.93cm]{logos/FAU_Kernmarke_white}%
+      \quad%
+      \includegraphics[height=0.93cm]{FAU_\beamer@fau@faculty Fak_text_white}%
+    }
+  \fi
+\fi
+% Background title page
+\setbeamertemplate{title background}{%
+  \begin{tikzpicture}
+    \clip (current page.south west) rectangle (current page.north east);
+    \begin{scope}[blend group=screen]
+      \begin{scope}[blend group=overlay]
+        \ifx\beamer@fau@faculty\beamer@fau@faculty@fau
+          \node[inner sep=0pt] (logo) at (current page.center) {\includegraphics[height=\paperheight]{logos/FAU_mask_bg.png}};
+          \fill[fau@title] (logo.south east) rectangle (logo.north west);
+        \else
+          \node[inner sep=0pt] (logo) at (current page.center) {\includegraphics[height=\paperheight]{logos/FAU_mask_fg.png}};
+          \fill[fau@title] (logo.south east) rectangle (logo.north west);
+        \fi
+      \end{scope}
+      \fill[fau@dark] (logo.south east) rectangle (logo.north west);
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% logos normal slide
+\setbeamertemplate{logo right}{%
+  \includegraphics[height=0.55cm,valign=m]{logos/FAU_Kernmarke_CMYK_blue}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% general settings
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% top aligment of frames
+\beamer@centeredfalse
+
+% making onlytextwidth option default for columns
+% only works for beamer v3.65 or newer
+\ifdefined\ifbeamer@onlytextwidth
+  \beamer@onlytextwidthtrue
+\fi
+
+% remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% setting the margins
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+
+% headline for normal slides
+\defbeamertemplate{headline}{FAU}{%
+  \begin{minipage}[t][1.5cm][c]{\textwidth}
+    \hfill
+    \usebeamertemplate{logo right}%
+    \hskip\Gm@rmargin%
+    \mbox{}%
+  \end{minipage}%
+  \par%
+  \hskip\Gm@lmargin%
+  \usebeamercolor[fg]{palette primary}%
+  \rule{\dimexpr\paperwidth-\Gm@lmargin\relax}{0.1cm}%
+  \vskip0.44cm% to make sure the normal is as tall as the title headline, otherwise there will be an overfull box
+}
+\setbeamertemplate{headline}[FAU]
+
+% headline for title/section slides
+\defbeamertemplate{headline}{title}{%
+  \vskip0.51cm%
+  \hskip\Gm@lmargin%
+  \usebeamertemplate{logo title left}%
+  \hfill%
+  \usebeamertemplate{logo title right}%
+  \hskip\Gm@rmargin%
+  \mbox{}%
+  \par%
+  \vskip0.5cm%
+  \hskip\Gm@lmargin%
+  \usebeamercolor[fg]{palette secondary}\rule{\dimexpr\paperwidth-\Gm@lmargin\relax}{0.1cm}%
+}
+
+% title page
+\setbeamertemplate{title page}{%
+  \vskip0.78cm
+  \ifx\inserttitle\@empty%
+  \else%
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par\vfill}%
+  \fi%
+  \ifx\insertauthor\@empty%
+  \else%
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+  \fi%
+  \ifx\insertdate\@empty%
+  \else%
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \fi%
+  \ifx\insertinstitute\@empty%
+  \else%
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+  \fi%
+  \vfill
+}
+
+% automatically changing headline for title page
+% code from https://topanswers.xyz/tex?q=1004#a1198
+\def\ps@navigation@titlepage{%
+  \setbeamertemplate{background}{\usebeamertemplate{title background}}
+  \setbeamertemplate{headline}[title]
+  \setbeamertemplate{footline}{}
+  \@nameuse{ps@navigation}
+}
+\addtobeamertemplate{title page}{\thispagestyle{navigation@titlepage}}{}
+
+% standout frame option
+\define@key{beamerframe}{standout}[true]{%
+  \thispagestyle{navigation@titlepage}
+}
+
+% Section page
+\AtBeginSection[]{\sectionpage}
+\setbeamertemplate{section page}{
+  \begin{frame}[standout,c]
+    \usebeamerfont{section title}\usebeamercolor[fg]{section title}\insertsection\par
+  \end{frame}
+}
+
+% frametitle
+\setbeamertemplate{frametitle}{%
+  \vskip-\headheight%
+  \begin{minipage}[b][1.5cm][c]{\textwidth}
+  	\usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}\strut\insertframetitle\strut\par%
+    \ifx\insertframesubtitle\@empty\else%
+      \vskip-0.1cm%
+      {\usebeamercolor[fg]{framesubtitle}\usebeamerfont{framesubtitle}\strut\insertframesubtitle\par}%
+    \fi%  
+  \end{minipage}%  
+  \vskip0.1cm%
+}
+
+% footline
+\defbeamertemplate{footline}{FAU}{
+  \hskip\Gm@lmargin%
+  {\usebeamercolor[fg]{palette primary}\rule{\dimexpr\paperwidth-\Gm@lmargin\relax}{0.02cm}}\par%
+  \vskip0.12cm%
+  \hskip\Gm@lmargin%
+	\ifx\insertauthor\empty\else
+ 		\insertshortauthor\qquad
+	\fi
+	\ifx\insertinstitute\empty\else
+ 		\insertshortinstitute\qquad
+	\fi
+  \ifx\inserttitle\empty\else
+ 		\insertshorttitle
+	\fi 
+  \hfill%
+	\ifx\insertdate\empty\else
+    \insertshortdate\qquad
+	\fi  
+  \usebeamertemplate{page number in head/foot}\hskip\Gm@rmargin\mbox{}%
+  \vskip0.1cm%
+}
+\setbeamertemplate{footline}[FAU]
+
+% setting the format of the page number
+\setbeamertemplate{page number in head/foot}[appendixframenumber]
+
+% itemize bullets
+\setbeamertemplate{itemize item}{--}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{itemize subsubitem}{--}
+\settowidth{\beamer@tempdim}{\usebeamertemplate{itemize item}}
+\setlength{\leftmargini}{\dimexpr\beamer@tempdim+\labelsep\relax}
+
+\mode<all>
